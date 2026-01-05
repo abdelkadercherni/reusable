@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reusable Pricing Card</title>
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===== CARD COMPONENT ===== */
+.pricing-card {
+  width: 100%;
+  max-width: 320px;
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.pricing-card__title {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.pricing-card__price {
+  color: #16a34a;
+  font-size: 20px;
+  margin: 12px 0 20px;
+}
+
+.pricing-card__features {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.pricing-card__features li {
+  padding: 8px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.pricing-card__features li:last-child {
+  border-bottom: none;
+}
+
+.pricing-card__btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pricing-card__btn:hover {
+  background: #1e40af;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+/* ===== REUSABLE CARD FUNCTION ===== */
+function createPricingCard({ title, price, features }) {
+  const card = document.createElement("div");
+  card.className = "pricing-card";
+
+  card.innerHTML = `
+    <h2 class="pricing-card__title">${title}</h2>
+    <p class="pricing-card__price">${price}</p>
+    <ul class="pricing-card__features">
+      ${features.map(f => `<li>${f}</li>`).join("")}
+    </ul>
+    <button class="pricing-card__btn">Start Free Trial</button>
+  `;
+
+  card.querySelector("button").onclick = () => {
+    alert(`${title} selected`);
+  };
+
+  return card;
+}
+
+/* ===== USAGE ===== */
+const app = document.getElementById("app");
+
+app.appendChild(
+  createPricingCard({
+    title: "Basic Plan",
+    price: "$9.99 / month",
+    features: ["1 GB Storage", "Basic Support", "All Core Features"]
+  })
+);
+</script>
+
+</body>
+</html>
